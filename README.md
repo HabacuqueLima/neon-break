@@ -14,6 +14,13 @@ Quebre todos os blocos para avançar de fase. Algumas fileiras das fases seguint
 
 ## Publicação
 
-O repositório usa GitHub Actions para publicar automaticamente no GitHub Pages a cada atualização da branch `main`.
+A cada atualização na branch `main`, o GitHub Actions copia os arquivos do jogo para a branch `gh-pages`.
+
+Para ativar o site uma única vez:
+1. Abra **Settings → Pages** no repositório.
+2. Em **Build and deployment**, selecione **Deploy from a branch**.
+3. Escolha a branch `gh-pages` e a pasta `/ (root)`, depois salve.
+
+Depois disso, cada novo commit na `main` será publicado automaticamente.
 
 Jogue em: https://habacuquelima.github.io/neon-break/
