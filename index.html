@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#0a1019">
+  <title>NEON BREAK — Arcade Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet">
+    <header class="masthead">
+      <div class="brand">NEON<span>//</span>BREAK</div>
+      <div class="edition">ARCADE SYSTEM <b>001</b></div>
+    </header>
+
+    <section class="game-shell" aria-label="Jogo Neon Break">
+      <div class="hud">
+        <div><small>PONTUAÇÃO</small><strong id="score">000000</strong></div>
+        <div><small>FASE</small><strong id="level">01</strong></div>
+        <div><small>VIDAS</small><strong id="lives" aria-label="3 vidas">♥♥♥</strong></div>
+        <div class="hud-right"><small>RECORDE</small><strong id="best">000000</strong></div>
+      </div>
+
+      <div class="screen-wrap">
+        <canvas id="game" width="960" height="640" aria-label="Campo de jogo. Mova a raquete para rebater a bola e destruir os blocos."></canvas>
+        <div class="overlay" id="overlay">
+          <div class="eyebrow" id="eyebrow">A DIGITAL BRICK DESTROYER</div>
+          <h1 id="overlay-title">NEON<span>//</span><br>BREAK</h1>
+          <p id="overlay-copy">Rebata. Destrua. Não deixe a bola cair.</p>
+          <button id="main-button">INICIAR JOGO</button>
+          <div class="overlay-hint" id="overlay-hint">SETAS / A-D / MOUSE / TOQUE</div>
+        </div>
+      </div>
+
+      <div class="control-strip">
+        <span>← → MOVER</span>
+        <span>ESPAÇO LANÇAR</span>
+        <span>P PAUSAR</span>
+        <button id="sound-toggle" type="button" aria-pressed="true">♪ SOM: ON</button>
+      </div>
+    </section>
+    <footer><span>ONE BALL. ONE PADDLE. NO MERCY.</span><span>NEON BREAK · 001</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
