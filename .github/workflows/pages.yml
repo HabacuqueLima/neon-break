@@ -25,7 +25,7 @@ jobs:
         run: |
           set -e
           mkdir -p /tmp/neon-break-site
-          cp index.html style.css game.js /tmp/neon-break-site/
+          cp index.html style.css game.js paddle.svg ball.svg /tmp/neon-break-site/
           cd /tmp/neon-break-site
           git init
           git config user.name "github-actions[bot]"
