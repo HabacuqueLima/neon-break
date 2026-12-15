@@ -18,8 +18,12 @@
   const W = canvas.width;
   const H = canvas.height;
   const COLORS = ['#ff668c', '#ff9b67', '#ffc66d', '#b6e56e', '#65e8e0', '#83a9ff'];
-  const PADDLE = { w: 142, h: 15, y: 580, x: W / 2 - 71, targetX: W / 2 - 71, speed: 780 };
-  const BALL_R = 9;
+  const paddleArt = new Image();
+  paddleArt.src = 'paddle.svg';
+  const ballArt = new Image();
+  ballArt.src = 'ball.svg';
+  const PADDLE = { w: 190, h: 15, y: 572, x: W / 2 - 95, targetX: W / 2 - 95, speed: 780 };
+  const BALL_R = 15;
   let ball = { x: W / 2, y: PADDLE.y - BALL_R - 2, vx: 0, vy: 0, speed: 430 };
   let bricks = [];
   let particles = [];
@@ -138,7 +142,7 @@
     lives = 3;
     level = 1;
     particles = [];
-    PADDLE.w = 142;
+    PADDLE.w = 190;
     PADDLE.x = W / 2 - PADDLE.w / 2;
     PADDLE.targetX = PADDLE.x;
     makeBricks();
@@ -160,7 +164,7 @@
   function nextLevel() {
     level++;
     makeBricks();
-    PADDLE.w = Math.max(104, 142 - (level - 1) * 4);
+    PADDLE.w = Math.max(150, 190 - (level - 1) * 3);
     resetBall();
     updateHud();
     beep(820, 0.16, 'triangle', 0.055);
@@ -312,20 +316,32 @@
   }
 
   function drawPaddle() {
+    const artHeight = PADDLE.w * (736 / 1603);
+    const artTop = PADDLE.y - artHeight * 0.245;
     ctx.save();
-    ctx.shadowColor = '#65e8e0'; ctx.shadowBlur = 20;
-    const gradient = ctx.createLinearGradient(PADDLE.x, PADDLE.y, PADDLE.x, PADDLE.y + PADDLE.h);
-    gradient.addColorStop(0, '#d3fff5'); gradient.addColorStop(1, '#51c9cf');
-    ctx.fillStyle = gradient;
-    roundedRect(PADDLE.x, PADDLE.y, PADDLE.w, PADDLE.h, 8); ctx.fill();
+    ctx.shadowColor = '#65e8e0';
+    ctx.shadowBlur = 13;
+    if (paddleArt.complete && paddleArt.naturalWidth) {
+      ctx.drawImage(paddleArt, PADDLE.x, artTop, PADDLE.w, artHeight);
+    } else {
+      ctx.fillStyle = '#d3fff5';
+      roundedRect(PADDLE.x, PADDLE.y, PADDLE.w, PADDLE.h, 8);
+      ctx.fill();
+    }
     ctx.restore();
   }
 
   function drawBall() {
     ctx.save();
-    ctx.shadowColor = '#fff2c0'; ctx.shadowBlur = 18;
-    ctx.fillStyle = '#fff8d9';
-    ctx.beginPath(); ctx.arc(ball.x, ball.y, BALL_R, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowColor = '#fff2c0';
+    ctx.shadowBlur = 15;
+    if (ballArt.complete && ballArt.naturalWidth) {
+      const diameter = BALL_R * 2 + 6;
+      ctx.drawImage(ballArt, ball.x - diameter / 2, ball.y - diameter / 2, diameter, diameter);
+    } else {
+      ctx.fillStyle = '#fff8d9';
+      ctx.beginPath(); ctx.arc(ball.x, ball.y, BALL_R, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
   }
 
