@@ -22,6 +22,9 @@
   paddleArt.src = 'paddle.svg';
   const ballArt = new Image();
   ballArt.src = 'ball.svg';
+  const brickArts = [new Image(), new Image()];
+  brickArts[0].src = 'brick-dog.svg';
+  brickArts[1].src = 'brick-cat.svg';
   const PADDLE = { w: 190, h: 15, y: 572, x: W / 2 - 95, targetX: W / 2 - 95, speed: 780 };
   const BALL_R = 15;
   let ball = { x: W / 2, y: PADDLE.y - BALL_R - 2, vx: 0, vy: 0, speed: 430 };
@@ -105,15 +108,15 @@
 
   function makeBricks() {
     bricks = [];
-    const cols = 10;
+    const cols = 8;
     const rows = Math.min(5 + Math.floor((level - 1) / 2), 8);
-    const brickW = 82;
-    const brickH = 25;
-    const gapX = 8;
-    const gapY = 9;
+    const brickW = 100;
+    const brickH = 48;
+    const gapX = 9;
+    const gapY = 8;
     const totalW = cols * brickW + (cols - 1) * gapX;
     const startX = (W - totalW) / 2;
-    const startY = 88;
+    const startY = 84;
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
         const tough = level > 1 && row < Math.min(2, Math.floor(level / 2));
@@ -125,6 +128,7 @@
           hp: tough ? 2 : 1,
           maxHp: tough ? 2 : 1,
           color: COLORS[row % COLORS.length],
+          art: (row + col) % 2,
           alive: true
         });
       }
@@ -300,24 +304,20 @@
     for (const b of bricks) {
       if (!b.alive) continue;
       ctx.save();
-      ctx.shadowColor = b.color;
-      ctx.shadowBlur = 11;
-      ctx.fillStyle = b.color;
-      roundedRect(b.x, b.y, b.w, b.h, 5);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = 'rgba(255,255,255,.24)';
-      roundedRect(b.x + 4, b.y + 4, b.w - 8, 4, 2);
-      ctx.fill();
-      if (b.hp > 1) {
-        ctx.strokeStyle = 'rgba(8,15,24,.48)';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(b.x + 13, b.y + b.h - 6); ctx.lineTo(b.x + b.w - 13, b.y + b.h - 6); ctx.stroke();
+      const art = brickArts[b.art];
+      ctx.shadowColor = b.art === 0 ? '#ff653f' : '#00e8bb';
+      ctx.shadowBlur = 10;
+      if (art.complete && art.naturalWidth) {
+        const artH = b.w * art.naturalHeight / art.naturalWidth;
+        ctx.drawImage(art, b.x, b.y + (b.h - artH) / 2, b.w, artH);
+      } else {
+        ctx.fillStyle = b.art === 0 ? '#ff653f' : '#00e8bb';
+        roundedRect(b.x, b.y, b.w, b.h, 6);
+        ctx.fill();
       }
       ctx.restore();
     }
   }
-
   function drawPaddle() {
     const artHeight = PADDLE.w * (736 / 1603);
     const artTop = PADDLE.y - artHeight * 0.245;
