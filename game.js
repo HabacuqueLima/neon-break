@@ -369,7 +369,7 @@
       ctx.fillStyle = 'rgba(210,239,231,.7)';
       ctx.font = '12px ui-monospace, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('TOQUE OU ESPAÇO PARA LANÇAR', W / 2, 530);
+      ctx.fillText('TOQUE OU ↑ PARA LANÇAR', W / 2, 530);
       ctx.textAlign = 'left';
     }
   }
@@ -395,9 +395,9 @@
   canvas.addEventListener('pointercancel', () => { pointerActive = false; });
 
   window.addEventListener('keydown', event => {
-    if (['ArrowLeft', 'ArrowRight', ' '].includes(event.key)) event.preventDefault();
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', ' '].includes(event.key)) event.preventDefault();
     keys[event.key] = true;
-    if ((event.key === ' ' || event.key === 'Enter') && state === 'ready') launchBall();
+    if (event.key === 'ArrowUp' && state === 'ready') launchBall();
     if ((event.key === 'p' || event.key === 'P' || event.key === 'Escape') && state === 'play') { state = 'pause'; showOverlay('pause'); }
     else if ((event.key === 'p' || event.key === 'P' || event.key === 'Escape' || event.key === ' ') && state === 'pause') { state = 'play'; hideOverlay(); }
   });
