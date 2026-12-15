@@ -35,6 +35,7 @@
   let soundOn = true;
   let audioContext = null;
   let lastTime = 0;
+  let ballRotation = 0;
   let pointerActive = false;
   let keys = Object.create(null);
 
@@ -228,6 +229,8 @@
   function update(dt) {
     if (state !== 'play' && state !== 'ready') return;
 
+    ballRotation = (ballRotation + dt * 5.5) % (Math.PI * 2);
+
     if (keys.ArrowLeft || keys.a || keys.A) PADDLE.targetX -= PADDLE.speed * dt;
     if (keys.ArrowRight || keys.d || keys.D) PADDLE.targetX += PADDLE.speed * dt;
     PADDLE.targetX = Math.max(0, Math.min(W - PADDLE.w, PADDLE.targetX));
@@ -333,14 +336,16 @@
 
   function drawBall() {
     ctx.save();
+    ctx.translate(ball.x, ball.y);
+    ctx.rotate(ballRotation);
     ctx.shadowColor = '#fff2c0';
     ctx.shadowBlur = 15;
     if (ballArt.complete && ballArt.naturalWidth) {
       const diameter = BALL_R * 2 + 6;
-      ctx.drawImage(ballArt, ball.x - diameter / 2, ball.y - diameter / 2, diameter, diameter);
+      ctx.drawImage(ballArt, -diameter / 2, -diameter / 2, diameter, diameter);
     } else {
       ctx.fillStyle = '#fff8d9';
-      ctx.beginPath(); ctx.arc(ball.x, ball.y, BALL_R, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, BALL_R, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
